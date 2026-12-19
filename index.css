@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-ink text-slate-300 font-sans antialiased; }
+::selection { background: #2f7bff55; }
+.grid-bg {
+  background-image: linear-gradient(rgba(47,123,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(47,123,255,.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+}
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.card { @apply rounded-2xl border border-white/10 bg-panel/60 backdrop-blur transition duration-300 hover:border-volt/50 hover:shadow-[0_0_40px_-12px_#2f7bff]; }
+.chip { @apply rounded-full border border-volt/30 bg-volt/10 px-3 py-1 font-mono text-xs text-ice; }
+.btn { @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300; }
+@keyframes trace { to { stroke-dashoffset: 0; } }
+.trace { stroke-dasharray: 600; stroke-dashoffset: 600; animation: trace 4s ease forwards; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .trace, .animate-float { animation: none; stroke-dashoffset: 0; } html { scroll-behavior: auto; } }
